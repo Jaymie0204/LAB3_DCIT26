@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recreated Layout - Brown / Beige / Khaki</title>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brown: #5b3a21;    /* main dark brown */
+      --beige: #f5efe6;    /* page beige */
+      --khaki: #bdb07a;    /* accent khaki */
+      --white: #ffffff;
+      --muted: #8b7f70;
+      --card-border: #cfc1a8;
+      --max-width: 1100px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: var(--brown);
+      background: var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* container that centers the page */
+    .site{
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* Header / hero area */
+    header.hero{
+      background: linear-gradient(180deg,#2f1f16 0%, #35503d 200%); /* subtle shading */
+      color: var(--beige);
+      padding: 36px 20px;
+    }
+    header .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom: 28px;
+    }
+    .logo{
+      font-weight:700;
+      color:var(--beige);
+      font-size:20px;
+    }
+    .navlinks{
+      display:flex;
+      gap:18px;
+      font-size:14px;
+      color: #e9dfd1;
+      opacity:0.95;
+    }
+    .navlinks a{ color:inherit; text-decoration:none; }
+
+    .hero-inner{
+      display:flex;
+      gap:40px;
+      align-items:center;
+      padding: 26px 10px 46px;
+      flex-wrap:wrap;
+    }
+
+    .hero-copy{
+      flex:1 1 380px;
+      max-width:620px;
+    }
+    .hero-copy h1{
+      font-size:48px;
+      line-height:1.02;
+      margin:0 0 10px;
+      color: var(--beige);
+      font-weight:900;
+      letter-spacing: -0.5px;
+      font-family: "Roboto", sans-serif;
+    }
+    .hero-copy p.lead{
+      color: #e7dccc;
+      margin:0 0 18px;
+      font-size:15px;
+    }
+    .btn{
+      display:inline-block;
+      padding:10px 18px;
+      background: var(--khaki);
+      color: var(--brown);
+      border-radius:6px;
+      text-decoration:none;
+      font-weight:700;
+      border: 2px solid rgba(0,0,0,0.08);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+    }
+
+    .hero-visual{
+      flex:0 0 360px;
+      height:170px;
+      background: rgba(255,255,255,0.1);
+      border:2px dashed rgba(255,255,255,0.09);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: rgba(255,255,255,0.6);
+      font-size:14px;
+    }
+
+    /* Info cards / features */
+    .features{
+      background: var(--white);
+      padding:48px 20px;
+      text-align:center;
+    }
+    .features h2{
+      font-family: "Roboto", sans-serif;
+      font-weight:900;
+      font-size:32px;
+      margin:0 0 28px;
+      color: var(--brown);
+    }
+    .cards{
+      display:flex;
+      gap:26px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .card{
+      width:160px;
+      padding:14px;
+      text-align:center;
+    }
+    .card .illustration{
+      height:84px;
+      border-radius:10px;
+      border:3px solid var(--khaki);
+      display:block;
+      margin:0 auto 10px;
+      background:linear-gradient(180deg,#fff,#f4efe5);
+    }
+    .card p{ font-size:12px; margin:0; color:var(--muted); }
+
+    /* Quote / testimonial strip */
+    .quote-strip{
+      background: #eee9e1; /* light beige/khaki tint */
+      padding:48px 20px;
+      color: var(--brown);
+    }
+    .quote-inner{
+      max-width:880px;
+      margin:0 auto;
+      font-family: "Lora", serif;
+      font-style: italic;
+      font-size:20px;
+      color: #524235;
+      line-height:1.6;
+      text-align:left;
+      padding: 10px 28px;
+    }
+    .quote-author{
+      text-align:right;
+      font-style: normal;
+      font-weight:700;
+      margin-top:14px;
+      color: #3e2c1f;
+    }
+
+    /* CTA strip */
+    .cta{
+      padding:36px 20px;
+      text-align:center;
+    }
+    .cta .cta-card{
+      display:inline-block;
+      background: var(--brown);
+      color: var(--white);
+      padding:22px 26px;
+      border-radius:8px;
+      width:90%;
+      max-width:820px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.08);
+      text-align:left;
+    }
+    .cta .cta-card h3{
+      margin:0 0 6px;
+      color:var(--beige);
+      font-size:18px;
+      font-weight:700;
+    }
+    .cta .cta-card p{ margin:0; color: #e6dcca; font-size:13px; }
+
+    .cta .cta-actions{
+      float:right;
+      margin-top:-2px;
+    }
+    .cta .small-btn{
+      background:transparent;
+      border:2px solid rgba(255,255,255,0.5);
+      color:var(--white);
+      padding:6px 12px;
+      border-radius:6px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    /* footer */
+    footer{
+      background: var(--brown);
+      color: var(--beige);
+      padding:18px 20px;
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* small screens */
+    @media (max-width:820px){
+      .hero-inner{ flex-direction:column; align-items:flex-start; }
+      .hero-visual{ width:100%; height:160px; order:2; }
+      .hero-copy{ order:1; }
+      .cards{ gap:14px; }
+      .card{ width:140px; }
+      .cta .cta-actions{ float:none; margin-top:10px; display:block; text-align:right; }
+      .cta .cta-card{ width:100%; padding:20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="site">
+      <div class="topbar">
+        <div class="logo">Header Logo</div>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a href="#">header link one</a>
+          <a href="#">header link two</a>
+          <a href="#">header link three</a>
+        </nav>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>This website is awesome</h1>
+          <p class="lead">This website has some subtext that goes here under the main title. It's smaller font and the color is lower contrast to the background so it doesn't compete with the title.</p>
+          <a class="btn" href="#">Sign up</a>
+        </div>
+
+        <div class="hero-visual" role="img" aria-label="placeholder image">
+          this is a placeholder for an image
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="features site">
+      <h2>Some random information.</h2>
+
+      <div class="cards" aria-hidden="false">
+        <div class="card">
+          <div class="illustration"></div>
+          <p>this is some subtext under an illustration or image</p>
+        </div>
+
+        <div class="card">
+          <div class="illustration"></div>
+          <p>this is some subtext under an illustration or image</p>
+        </div>
+
+        <div class="card">
+          <div class="illustration"></div>
+          <p>this is some subtext under an illustration or image</p>
+        </div>
+
+        <div class="card">
+          <div class="illustration"></div>
+          <p>this is some subtext under an illustration or image</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-strip">
+      <div class="quote-inner">
+        <p>
+          "Fight your battles through prayer, and win your battles through faith. Prayer is the key, and faith unlocks the door."
+        </p>
+
+        <div class="quote-author">— EPHESIANS 6:18</div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="cta-card site" role="region" aria-label="call to action">
+        <h3>Call to action! It's time!</h3>
+        <p>Sign up for our product by clicking that button right over there!</p>
+
+        <div class="cta-actions">
+          <a class="small-btn" href="#">Sign up</a>
+        </div>
+        <div style="clear:both"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="site">
+      Copyright © The Odin Project 2021
+    </div>
+  </footer>
+
+</body>
+</html>
